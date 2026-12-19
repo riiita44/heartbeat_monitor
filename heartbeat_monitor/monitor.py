@@ -9,15 +9,24 @@ from std_msgs.msg import String
 rclpy.init()
 node = Node("monitor")
 last_time = time.monotonic()
+lost = False
 
 def cb(msg):
-    global last_time
+    global last_time, lost
     last_time = time.monotonic()
+
+    if lost:
+        print("Communication recovered")
+        lost = False
+
     print(msg.data)
 
 def check():
-    if time.monotonic() - last_time >= 3.0:
+    global lost
+
+    if time.monotonic() - last_time >= 3.0 and not lost:
         print("Communication lost")
+        lost = True
 
 
 def main():
