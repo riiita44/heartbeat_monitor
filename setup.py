@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+          'heartbeat = heartbeat_monitor.heartbeat:main',
         ],
     },
 )
