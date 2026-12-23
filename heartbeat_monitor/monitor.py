@@ -3,6 +3,7 @@
 
 import time
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from std_msgs.msg import String
 
@@ -34,7 +35,7 @@ def main():
     node.create_timer(0.5, check)
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
 
     node.destroy_node()

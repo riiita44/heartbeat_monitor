@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from std_msgs.msg import String
 
@@ -18,9 +19,9 @@ def cb():
 def main():
   node.create_timer(1.0, cb)
   try:
-        rclpy.spin(node)
-  except KeyboardInterrupt:
-        pass
+      rclpy.spin(node)
+  except (KeyboardInterrupt, ExternalShutdownException):
+      pass
 
   node.destroy_node()
   rclpy.try_shutdown()
