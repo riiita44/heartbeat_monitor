@@ -63,14 +63,14 @@ Terminal 1:
 
 ```bash
 $ source ~/heartbeat_ws/install/setup.bash
-ros2 run heartbeat_monitor heartbeat
+$ ros2 run heartbeat_monitor heartbeat
 ```
 
 Terminal 2:
 
 ```bash
 $ source ~/heartbeat_ws/install/setup.bash
-ros2 run heartbeat_monitor monitor
+$ ros2 run heartbeat_monitor monitor
 ```
 
 送信ノードをCtrl+Cで停止すると、最後の受信から
@@ -153,7 +153,7 @@ communication, communication loss, and recovery.
 
 ```bash
 $ cd ~/heartbeat_ws/src/heartbeat_monitor
-bash test/test.bash
+$ bash test/test.bash
 ```
 
 すべてのテストが成功すると、以下のメッセージが表示されます。
