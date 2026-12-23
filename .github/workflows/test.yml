@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 OKANO RYOTA
+# SPDX-License-Identifier: BSD-3-Clause
+
+name: test
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: ros:jazzy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: heartbeat_ws/src/heartbeat_monitor
+      - name: build and test
+        run: bash ./heartbeat_ws/src/heartbeat_monitor/test/test.bash "$GITHUB_WORKSPACE"
