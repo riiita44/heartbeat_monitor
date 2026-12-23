@@ -1,4 +1,3 @@
-
 # heartbeat_monitor
 
 ![test](https://github.com/riiita44/heartbeat_monitor/actions/workflows/test.yml/badge.svg)
@@ -30,13 +29,13 @@ Run the following commands in an environment
 with ROS 2 Jazzy installed.
 
 ```bash
-source /opt/ros/jazzy/setup.bash
-mkdir -p ~/heartbeat_ws/src
-cd ~/heartbeat_ws/src
-git clone https://github.com/riiita44/heartbeat_monitor.git
-cd ~/heartbeat_ws
-colcon build
-source install/setup.bash
+$ source /opt/ros/jazzy/setup.bash
+$ mkdir -p ~/heartbeat_ws/src
+$ cd ~/heartbeat_ws/src
+$ git clone https://github.com/riiita44/heartbeat_monitor.git
+$ cd ~/heartbeat_ws
+$ colcon build
+$ source install/setup.bash
 ```
 
 - [ROS 2 Jazzy Documentation](https://docs.ros.org/en/jazzy/)
@@ -50,7 +49,7 @@ source install/setup.bash
 The following command starts both the publisher and monitor nodes.
 
 ```bash
-ros2 launch heartbeat_monitor heartbeat.launch.py
+$ ros2 launch heartbeat_monitor heartbeat.launch.py
 ```
 
 ### ノードの個別起動 / Run nodes separately
@@ -63,14 +62,14 @@ Use two terminals and source the workspace in each terminal.
 Terminal 1:
 
 ```bash
-source ~/heartbeat_ws/install/setup.bash
+$ source ~/heartbeat_ws/install/setup.bash
 ros2 run heartbeat_monitor heartbeat
 ```
 
 Terminal 2:
 
 ```bash
-source ~/heartbeat_ws/install/setup.bash
+$ source ~/heartbeat_ws/install/setup.bash
 ros2 run heartbeat_monitor monitor
 ```
 
@@ -100,6 +99,13 @@ alive
 
 Loss and recovery notifications are displayed only once
 when the communication state changes.
+
+## ノード / Nodes
+
+| ノード / Node | 役割 / Role |
+| --- | --- |
+| `heartbeat` | 生存信号を送信する（Publisher） / Sends heartbeat messages. |
+| `monitor` | 生存信号を受信し、通信状態を監視する（Subscriber） / Receives heartbeat messages and monitors communication. |
 
 ## トピック / Topic
 
@@ -146,7 +152,7 @@ The following command runs automated tests for normal
 communication, communication loss, and recovery.
 
 ```bash
-cd ~/heartbeat_ws/src/heartbeat_monitor
+$ cd ~/heartbeat_ws/src/heartbeat_monitor
 bash test/test.bash
 ```
 
@@ -158,7 +164,6 @@ The following message is displayed when all tests pass.
 All tests passed
 ```
 
-- [ROS 2 Jazzy Documentation](https://docs.ros.org/en/jazzy/)
 
 ## 著作権・ライセンス / Copyright and License
 
@@ -170,3 +175,8 @@ the BSD 3-Clause License.
 
 - [LICENSE](./LICENSE)
 - Copyright (c) 2026 OKANO RYOTA
+
+本パッケージの制作にあたり、千葉工業大学未来ロボティクス学科の鈴木太郎先生の
+ロボットシステム学の講義資料を参考にしました。
+
+This package was developed with reference to the Robot Systems course materials provided by Professor Taro Suzuki of the Department of Advanced Robotics at Chiba Tech.
