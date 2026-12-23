@@ -122,9 +122,12 @@ when the communication state changes.
 
 本パッケージはメッセージの受信間隔から通信途絶を
 判定するものであり、通信途絶の原因を特定するものではありません。
+メッセージの内容にかかわらず、受信間隔によって通信状態を判定します。
 
 This package detects communication loss based on message
 reception intervals. It does not identify the cause of the loss.
+Communication status is determined by message reception
+intervals regardless of the message content.
 
 ## 必要なソフトウェア / Requirements
 
@@ -138,10 +141,16 @@ reception intervals. It does not identify the cause of the loss.
 
 ## テスト環境 / Test Environment
 
+### ローカル環境 / Local Environment
+
 - Ubuntu 24.04 LTS (WSL2)
 - ROS 2 Jazzy
 - Python 3.12
-- GitHub Actions (ros:jazzy)
+
+### GitHub Actions
+
+- Runner: ubuntu-latest
+- Container: ros:jazzy
 
 ## テスト方法 / Testing
 
