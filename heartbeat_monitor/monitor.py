@@ -16,20 +16,26 @@ def cb(msg):
     last_time = time.monotonic()
 
     if lost:
-        print("Communication recovered")
+        print("Communication recovered", flush=True)
         lost = False
 
-    print(msg.data)
+    print(msg.data, flush=True)
 
 def check():
     global lost
 
     if time.monotonic() - last_time >= 3.0 and not lost:
-        print("Communication lost")
+        print("Communication lost", flush=True)
         lost = True
 
 
 def main():
     sub = node.create_subscription(String, "heartbeat", cb, 10)
     node.create_timer(0.5, check)
-    rclpy.spin(node)
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+
+    node.destroy_node()
+    rclpy.try_shutdown()

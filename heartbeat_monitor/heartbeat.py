@@ -17,4 +17,10 @@ def cb():
 
 def main():
   node.create_timer(1.0, cb)
-  rclpy.spin(node)
+  try:
+        rclpy.spin(node)
+  except KeyboardInterrupt:
+        pass
+
+  node.destroy_node()
+  rclpy.try_shutdown()
